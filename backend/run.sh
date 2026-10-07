@@ -39,6 +39,8 @@ if [ ! -f ".env" ]; then
   cp .env.example .env
 fi
 
-PORT="${PORT:-8000}"
+# Port: env PORT > PORT= in .env > 8421
+PORT="${PORT:-$(grep -E '^PORT=' .env 2>/dev/null | head -1 | cut -d= -f2 | tr -d '[:space:]')}"
+PORT="${PORT:-8421}"
 echo "==> Starting backend on http://localhost:$PORT  (Ctrl+C to stop)"
 exec "$PY" -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --reload

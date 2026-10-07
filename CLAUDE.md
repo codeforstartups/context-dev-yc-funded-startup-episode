@@ -292,10 +292,28 @@ batch 1/URL, monitor 1/check, answers 5. Only successful (2xx) responses billed.
 
 ## Run / build
 
+**Ports (uncommon, to avoid clashes on the shared server):** backend **8421**
+(`backend/.env` → `PORT`), frontend **3791** (`frontend/.env.local` →
+`FRONTEND_PORT`). The frontend client (`lib/scrapeflowClient.js`) auto-builds the
+API URL from `window.location.hostname` + `NEXT_PUBLIC_SCRAPEFLOW_API_PORT` (8421)
+so it connects whether opened via localhost or the server IP. `NEXT_PUBLIC_*` bake
+in at build time, so `run.sh` builds AFTER writing `.env.local`. CORS is `*` in
+`backend/.env` (Bearer tokens, not cookies → wildcard is safe; main.py disables
+credentials when `*`).
+
+**One-command run (prefers `screen`):**
+```bash
+bash start.sh         # sets up + builds + runs both; detached screen sessions
+# screen -ls / screen -r sf-backend / screen -r sf-frontend  (detach: Ctrl+A D)
+```
+Scripts: `backend/run.sh` (python3→venv→pip→uvicorn :8421), `frontend/run.sh`
+(npm install→build→`next start` :3791). Linux: needs `python3-venv`, Node 18+,
+and `screen` (falls back to background if absent).
+
 ```bash
 cd frontend
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # dev on default 3000 (my Windows verification)
 npm run build    # verify before shipping
 ```
 

@@ -1,6 +1,20 @@
 // Thin client for the ScrapeFlow FastAPI backend.
-export const API_URL =
-  process.env.NEXT_PUBLIC_SCRAPEFLOW_API_URL || "http://localhost:8000";
+// Resolution order:
+//   1. NEXT_PUBLIC_SCRAPEFLOW_API_URL (explicit override)
+//   2. current host + NEXT_PUBLIC_SCRAPEFLOW_API_PORT (auto — works on localhost
+//      or the server IP, whichever you opened the site with)
+//   3. http://localhost:<port>
+function resolveApiUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SCRAPEFLOW_API_URL;
+  if (explicit) return explicit.replace(/\/$/, "");
+  const port = process.env.NEXT_PUBLIC_SCRAPEFLOW_API_PORT || "8421";
+  if (typeof window !== "undefined" && window.location?.hostname) {
+    return `${window.location.protocol}//${window.location.hostname}:${port}`;
+  }
+  return `http://localhost:${port}`;
+}
+
+export const API_URL = resolveApiUrl();
 
 async function req(path, options = {}) {
   const res = await fetch(`${API_URL}${path}`, {

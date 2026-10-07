@@ -18,6 +18,8 @@ fi
 echo "    Building..."
 npm run build
 
-PORT="${PORT:-3000}"
+# Port: env PORT > FRONTEND_PORT= in .env.local > 3791
+PORT="${PORT:-$(grep -E '^FRONTEND_PORT=' .env.local 2>/dev/null | head -1 | cut -d= -f2 | tr -d '[:space:]')}"
+PORT="${PORT:-3791}"
 echo "==> Starting frontend on http://localhost:$PORT  (Ctrl+C to stop)"
 exec npm run start -- -p "$PORT"
