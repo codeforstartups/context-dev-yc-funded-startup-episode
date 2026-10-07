@@ -16,7 +16,16 @@ venv_python() {
 PY="$(venv_python)"
 if [ -z "$PY" ]; then
   echo "    Creating virtualenv (.venv)..."
-  python -m venv .venv || py -m venv .venv
+  # Find a system python — prefer python3.
+  PYBIN=""
+  for c in python3 python py; do
+    if command -v "$c" >/dev/null 2>&1; then PYBIN="$c"; break; fi
+  done
+  if [ -z "$PYBIN" ]; then
+    echo "ERROR: no Python found (tried python3, python, py). Install Python 3.9+." >&2
+    exit 1
+  fi
+  "$PYBIN" -m venv .venv
   PY="$(venv_python)"
 fi
 
