@@ -1,0 +1,75 @@
+# ─────────────────────────────────────────────────────────────
+# Secrets & environment — NEVER commit these
+# ─────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.env
+
+# Raw credential files pasted during setup
+firebase.md
+
+# Google / cloud service-account keys
+*service-account*.json
+*serviceaccount*.json
+*-credentials.json
+credentials.json
+gcp-*.json
+google-*.json
+service_account*.json
+
+# Private keys / certs
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ─────────────────────────────────────────────────────────────
+# Node / Next.js (frontend + sdk)
+# ─────────────────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ─────────────────────────────────────────────────────────────
+# Python (backend)
+# ─────────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ─────────────────────────────────────────────────────────────
+# Logs & temp
+# ─────────────────────────────────────────────────────────────
+*.log
+logs/
+tmp/
+.cache/
+
+# ─────────────────────────────────────────────────────────────
+# OS & editor
+# ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

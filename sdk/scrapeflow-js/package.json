@@ -1,0 +1,33 @@
+{
+  "name": "scrapeflow",
+  "version": "0.1.0",
+  "description": "Official JavaScript/TypeScript SDK for ScrapeFlow — the web data API for AI agents (scrape, search, extract, with a multi-agent pipeline).",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md"],
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  },
+  "keywords": [
+    "scrapeflow",
+    "web-scraping",
+    "scraping-api",
+    "ai-agents",
+    "langgraph",
+    "data-extraction",
+    "schema-org"
+  ],
+  "author": "ScrapeFlow",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

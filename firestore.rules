@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// ScrapeFlow Firestore security rules.
+// Paste these into: Firebase console → Firestore Database → Rules → Publish.
+//
+// Model:
+//   users/{uid}                  ← the user's profile (plan, credits)
+//     ├─ apiKeys/{keyId}         ← their API keys
+//     ├─ usage/{recordId}        ← per-request usage/cost log
+//     └─ data/{recordId}         ← saved extraction results
+//
+// A signed-in user can only read/write documents under their own users/{uid}.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, create, update: if isOwner(uid);
+      allow delete: if false; // don't allow account-doc deletion from client
+
+      // All subcollections (apiKeys, usage, data) belong to the same owner.
+      match /{sub}/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+  }
+}
