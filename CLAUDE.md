@@ -294,12 +294,18 @@ batch 1/URL, monitor 1/check, answers 5. Only successful (2xx) responses billed.
 
 **Ports (uncommon, to avoid clashes on the shared server):** backend **8421**
 (`backend/.env` → `PORT`), frontend **3791** (`frontend/.env.local` →
-`FRONTEND_PORT`). The frontend client (`lib/scrapeflowClient.js`) auto-builds the
-API URL from `window.location.hostname` + `NEXT_PUBLIC_SCRAPEFLOW_API_PORT` (8421)
-so it connects whether opened via localhost or the server IP. `NEXT_PUBLIC_*` bake
-in at build time, so `run.sh` builds AFTER writing `.env.local`. CORS is `*` in
-`backend/.env` (Bearer tokens, not cookies → wildcard is safe; main.py disables
-credentials when `*`).
+`FRONTEND_PORT`). **Same-origin proxy (prod HTTPS):** the frontend calls the relative path
+**`/sf-api`** (`lib/scrapeflowClient.js`), and `next.config.mjs` rewrites
+`/sf-api/*` → `SCRAPEFLOW_API_PROXY_TARGET` (default `http://localhost:8421`).
+So the browser only ever hits the site's own HTTPS origin — **no `:8421` in the
+URL, no mixed-content** (the earlier bug: building `https://host:8421` failed
+because the backend speaks plain HTTP). SSE streaming passes through the rewrite
+fine (verified). Override with `NEXT_PUBLIC_SCRAPEFLOW_API_URL` to hit the backend
+directly (e.g. an api subdomain). `NEXT_PUBLIC_*` bake in at build time, so
+`run.sh` builds AFTER writing `.env.local`. CORS is `*` in `backend/.env` (and
+irrelevant for the proxy path, since the Next server calls the backend
+server-side). **The reverse proxy fronting the site must forward ALL paths
+(incl. `/sf-api`) to the Next server.**
 
 **One-command run (prefers `screen`):**
 ```bash

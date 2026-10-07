@@ -1,17 +1,12 @@
 // Thin client for the ScrapeFlow FastAPI backend.
-// Resolution order:
-//   1. NEXT_PUBLIC_SCRAPEFLOW_API_URL (explicit override)
-//   2. current host + NEXT_PUBLIC_SCRAPEFLOW_API_PORT (auto — works on localhost
-//      or the server IP, whichever you opened the site with)
-//   3. http://localhost:<port>
+// Default: same-origin "/sf-api" — the Next server rewrites it to the backend
+// (see next.config.mjs). This means the browser only ever calls the site's own
+// HTTPS origin: no port in the URL, no mixed-content errors.
+// Override with NEXT_PUBLIC_SCRAPEFLOW_API_URL to hit the backend directly.
 function resolveApiUrl() {
   const explicit = process.env.NEXT_PUBLIC_SCRAPEFLOW_API_URL;
   if (explicit) return explicit.replace(/\/$/, "");
-  const port = process.env.NEXT_PUBLIC_SCRAPEFLOW_API_PORT || "8421";
-  if (typeof window !== "undefined" && window.location?.hostname) {
-    return `${window.location.protocol}//${window.location.hostname}:${port}`;
-  }
-  return `http://localhost:${port}`;
+  return "/sf-api";
 }
 
 export const API_URL = resolveApiUrl();
